@@ -1,3 +1,98 @@
-p {
-  color: blue;
+body {
+  margin: 0px;
+  font-family: Arial, Helvetica, sans-serif;
+  /* reset */
+}
+
+ul {
+  margin: 0px;
+  padding: 0px;
+  list-style: none;
+  /* reset */
+}
+
+a {
+  text-decoration: none;
+  /* reset */
+}
+.header-bg {
+  background-color: #000000;
+}
+
+.header {
+  display: flex; 
+  /* Coloca um do lado ou outro */
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: space-between;
+  /* Coloca um item em cada ponta */
+  align-items: center;
+  box-sizing: border-box;
+  /* faz com que pading não some */
+  padding: 20px;
+  max-width: 1200px;
+  /* faz com que fique no maximo do tamanho do containe e não se expande */
+  margin-left: auto;
+  margin-right: auto;
+}
+.header-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.header a {
+  display: inline-block;
+  color: #ffffff;
+  /* transforma os links em blocos para não perder o pading. */
+  padding: 16px 0px;
+  font-size: 18px;
+  position: relative;
+}
+
+.header-menu a:after {
+  content: "";
+  display: block;
+  height: 2px;
+  width: 0px;
+  background: #ffffff;
+  margin-top: 4px;
+  transition: 0.3s;
+  /* faz com o pseudo elemento tenha uma crescimento demorando 0,3 segundos porem o witdh deve esta com 0px */
+  position: absolute;
+  /* sempre coloque position absolute para manter o alinhamento dos botões. */
+  /* caso não definir position relative ao (header menu a) ele ira bugar achando que o pai e semantica o body. */
+}
+
+.header-menu a:hover:after {
+  width: 100%;
+}
+
+
+@media (max-width: 800px) {
+  .header-menu {
+    gap: 20px;
+  }
+  .header-menu a {
+    background: #111111;
+    padding: 12px 16px;
+    border-radius: 4px;
+  }
+  .header-menu a:hover {
+    background-color: #2e2e2e;
+  }
+
+  .header-menu a::after {
+    display: none;
+    /* quando estiver com menos 800 o pseudo elemento não existira. */
+  }
+}
+
+@media (max-witdh: 600px) {
+  .header-menu {
+    gap: 12px;
+  }
+  .header-menu a {
+    padding: 8px 12px;
+    font-size: 14px;
 }
